@@ -1,0 +1,32 @@
+{
+  "R_cam2base": [
+    [
+      -0.3398934601275323,
+      -0.42422618491564457,
+      0.8393477109008227
+    ],
+    [
+      -0.8932278787529371,
+      0.42491052569663057,
+      -0.14695237926192845
+    ],
+    [
+      -0.2943066298625671,
+      -0.7996769280053857,
+      -0.5233549640872888
+    ]
+  ],
+  "t_cam2base": [
+    -0.0932886781342318,
+    3.687167499397126e-05,
+    -0.15575736306161173
+  ],
+  "num_poses": 25,
+  "timestamp": "2025-10-29T21:09:26.346554",
+  "description": "\uc2e4\uc81c Tsai-Lenz \uc54c\uace0\ub9ac\uc998\uc744 \uc0ac\uc6a9\ud55c Eye-to-Hand \uce98\ub9ac\ube0c\ub808\uc774\uc158 \uacb0\uacfc",
+  "method": "cv2.calibrateHandEye with CALIB_HAND_EYE_TSAI",
+  "coordinate_transformation": {
+    "applied": false,
+    "description": "\ucd95\ubcf4\uc815 \ubbf8\uc801\uc6a9 - \uc6d0\ubcf8 \uce74\uba54\ub77c \uc88c\ud45c\uacc4 \uc720\uc9c0"
+  }
+}

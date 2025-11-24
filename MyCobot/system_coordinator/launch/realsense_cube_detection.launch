@@ -1,0 +1,123 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- RealSense Camera + Cube Detection System Launch File -->
+    
+    <!-- RealSense SDK 로그 레벨 환경 변수 설정 -->
+    <env name="RS2_LOG_LEVEL" value="ERROR"/>
+    <env name="RS2_LOG_TO_STDOUT" value="0"/>
+    <env name="RS2_LOG_TO_FILE" value="0"/>
+    
+    <!-- 추가 RealSense 경고 억제 설정 -->
+    <env name="RS2_LOG_SEVERITY" value="ERROR"/>
+    <env name="RS2_LOG_SEVERITY_THRESHOLD" value="ERROR"/>
+    <env name="RS2_LOG_TO_CONSOLE" value="0"/>
+    <env name="RS2_LOG_TO_FILE" value="0"/>
+    
+    <!-- USB 통신 경고 억제 -->
+    <env name="RS2_USB_LOG_LEVEL" value="ERROR"/>
+    <env name="RS2_LIBUSB_LOG_LEVEL" value="ERROR"/>
+    <env name="LIBUSB_DEBUG" value="0"/>
+    <env name="RS2_USB_DEBUG" value="0"/>
+    
+    <!-- 추가 경고 억제 -->
+    <env name="RS2_LOG_COLOR" value="0"/>
+    <env name="RS2_LOG_TIMESTAMP" value="0"/>
+    <env name="RS2_LOG_THREAD_ID" value="0"/>
+    
+    <!-- RealSense Camera Node -->
+    <include file="$(find realsense2_camera)/launch/rs_camera.launch">
+        <!-- 카메라 설정 -->
+        <arg name="camera" value="camera"/>
+        <arg name="tf_prefix" value="camera"/>
+        
+        <!-- 해상도 설정 (848x480으로 고정) -->
+        <arg name="color_width" value="848"/>
+        <arg name="color_height" value="480"/>
+        <arg name="depth_width" value="848"/>
+        <arg name="depth_height" value="480"/>
+        
+        <!-- FPS 설정 -->
+        <arg name="color_fps" value="15"/>
+        <arg name="depth_fps" value="15"/>
+        
+        <!-- 기능 활성화 -->
+        <arg name="enable_color" value="true"/>
+        <arg name="enable_depth" value="true"/>
+        <arg name="enable_infra" value="false"/>
+        
+        <!-- 동기화 및 정렬 설정 -->
+        <arg name="enable_sync" value="false"/>
+        <arg name="align_depth" value="false"/>
+        
+        <!-- TF 발행 설정 -->
+        <arg name="publish_tf" value="false"/>
+        <arg name="tf_publish_rate" value="0"/>
+        
+        <!-- 포인트클라우드 비활성화 (성능상 이유) -->
+        <arg name="enable_pointcloud" value="false"/>
+        
+        <!-- 로그 출력 억제 -->
+        <arg name="output" value="log"/>
+    </include>
+
+    <!-- Image transport compression: republish raw->compressed to reduce bandwidth/latency -->
+    <node pkg="image_transport" type="republish" name="color_republish"
+          args="raw in:=/camera/color/image_raw compressed out:=/camera/color/image_raw"/>
+
+    <node pkg="image_transport" type="republish" name="depth_republish"
+          args="raw in:=/camera/depth/image_rect_raw compressedDepth out:=/camera/depth/image_rect_raw"/>
+    
+    <!-- MyCobot 로봇 좌표계 변환 (base_link → g_base) -->
+    <node name="base_to_g_base_transform" pkg="tf2_ros" type="static_transform_publisher" 
+          args="0 0 0 0 0 0 base_link g_base" output="screen"/>
+    
+    <!-- Cube Detection Client Node -->
+    <node name="cube_detection_client" 
+          pkg="system_coordinator" 
+          type="cube_detection_client.py" 
+          output="screen">
+        
+        <!-- WebSocket 서버 URL 설정 -->
+        <param name="websocket_url" value="ws://192.168.50.101:8001/ws"/>
+        
+        <!-- 카메라 매트릭스 파일 경로  -->
+        <param name="camera_matrix_path"  
+               value="/home/cobot/camera_calibration/data/camera_intrinsics.json"/> <!-- camera_intrinsics -->
+        <param name="cam2base_path" 
+               value="/home/cobot/camera_calibration/data/cam2base.json"/> <!-- cam2base_pgo_wn -->
+           
+        <!-- 로그 레벨 설정 -->
+        <param name="log_level" value="info"/>
+        <!-- Prefer compressed transports for image topics -->
+        <param name="image_transport" value="compressed"/>
+    </node>
+
+      <!-- 로봇 설명 로드 (그리퍼 없는 버전) -->
+    <include file="$(find mycobot_280_moveit)/launch/planning_context.launch">
+        <arg name="load_robot_description" value="true"/>
+    </include>
+        
+    
+    <!-- Pick Executor Node (큐브 집기 기능) -->
+    <node name="pick_executor_node" 
+          pkg="system_coordinator" 
+          type="pick_executor_node.py" 
+          output="screen">
+        
+        <param name="robot_port" value="/dev/ttyACM0"/>
+        <param name="robot_baud" value="115200"/>
+        
+        <param name="gripper_length" value="0.15"/>
+        <param name="base_height" value="0.14"/>
+        
+        <param name="log_level" value="info"/>
+    </node>
+
+    <!-- RViz 시각화 (선택사항) -->
+    <!-- <node name="rviz" 
+          pkg="rviz" 
+          type="rviz" 
+          args="-d $(find system_coordinator)/rviz/cube_detection.rviz" 
+          required="false"/> -->
+    
+</launch>

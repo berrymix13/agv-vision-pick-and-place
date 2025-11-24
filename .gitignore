@@ -1,0 +1,90 @@
+# ROS
+build/
+devel/
+*.pyc
+__pycache__/
+.catkin_workspace
+*.bag
+*.swp
+*.swo
+*~
+
+# Python
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+
+# YOLO / Machine Learning
+yolo/runs/
+*.pt
+*.pth
+*.onnx
+*.weights
+*.h5
+*.pkl
+wandb/
+
+# Data files
+*.cache
+*.npy
+data/Calibration/*.npy
+Vision_server/data/Calibration/*.jpg
+Vision_server/data/Calibration/*.png
+
+# Dataset (except config files)
+Vision_server/yolo/dataset/*.jpg
+Vision_server/yolo/dataset/*.txt
+!Vision_server/yolo/dataset/*.yaml
+!Vision_server/yolo/dataset/README*.txt
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
+# C++
+*.o
+*.a
+*.so
+*.dll
+*.exe
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# ROS specific
+msg_gen/
+srv_gen/
+msg/*Action.msg
+msg/*ActionFeedback.msg
+msg/*ActionGoal.msg
+msg/*ActionResult.msg
+msg/*Feedback.msg
+msg/*Goal.msg
+msg/*Result.msg
+msg/_*.py
+CATKIN_IGNORE
+
+# Logs
+*.log
+log/
+
+# Maps (if you want to exclude large map files)
+# *.pgm
+# *.yaml
+
+# Temporary files
+*.tmp
+*.bak
+*.orig
+

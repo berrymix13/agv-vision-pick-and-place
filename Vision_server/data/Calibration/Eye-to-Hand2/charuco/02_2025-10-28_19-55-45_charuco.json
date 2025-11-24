@@ -1,0 +1,56 @@
+{
+  "rvec_target2cam": [
+    [
+      -0.21178357452572916
+    ],
+    [
+      -0.4415817669686658
+    ],
+    [
+      -0.21835226902958968
+    ]
+  ],
+  "tvec_target2cam": [
+    [
+      0.15326367725305062
+    ],
+    [
+      0.10375655173250944
+    ],
+    [
+      -0.3937095478916839
+    ]
+  ],
+  "rvec_cam2target": [
+    [
+      0.2117835745257292
+    ],
+    [
+      0.44158176696866597
+    ],
+    [
+      0.21835226902958974
+    ]
+  ],
+  "tvec_cam2target": [
+    [
+      0.05627007224938105
+    ],
+    [
+      -0.19886358469918522
+    ],
+    [
+      0.3828176309200788
+    ]
+  ],
+  "pose_index": 2,
+  "timestamp": "2025-10-28_19-55-45",
+  "charuco_corners_count": 22,
+  "charuco_ids_count": 22,
+  "distance_mm": 435.0429690198685,
+  "quality_score": 1.0310026681707236,
+  "detection_method": "charuco_corners",
+  "color_image_path": "/home/ros/llm_robot/data/Calibration/Eye-to-Hand2/color/02_2025-10-28_19-55-45.jpg",
+  "depth_image_path": "/home/ros/llm_robot/data/Calibration/Eye-to-Hand2/depth/02_2025-10-28_19-55-45.npy",
+  "intrinsics_path": "/home/ros/llm_robot/data/Calibration/Eye-to-Hand2/intrinsics/02_2025-10-28_19-55-45.json"
+}

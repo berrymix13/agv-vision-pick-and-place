@@ -1,0 +1,58 @@
+{
+  "camera_intrinsics": {
+    "width": 848,
+    "height": 480,
+    "fx": 400.0888718309667,
+    "fy": 401.14464820694707,
+    "ppx": 427.97958023939,
+    "ppy": 269.90953219115823,
+    "distortion_model": "plumb_bob",
+    "distortion_coeffs": [
+      -0.082167571698166,
+      0.044573819201861445,
+      0.007600395349391253,
+      0.00035865256444130386,
+      -0.00939760794831798
+    ]
+  },
+  "camera_matrix": [
+    [
+      400.0888718309667,
+      0.0,
+      427.97958023939
+    ],
+    [
+      0.0,
+      401.14464820694707,
+      269.90953219115823
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "dist_coeffs": [
+    [
+      -0.082167571698166,
+      0.044573819201861445,
+      0.007600395349391253,
+      0.00035865256444130386,
+      -0.00939760794831798
+    ]
+  ],
+  "reprojection_error": 0.07461671564560317,
+  "timestamp": "2025-10-28T20:08:11.849053",
+  "calibration_method": "ChArUco board calibration",
+  "charuco_parameters": {
+    "squares_x": 7,
+    "squares_y": 5,
+    "square_length_mm": 24.0,
+    "marker_length_mm": 12.0
+  },
+  "image_info": {
+    "total_images": 25,
+    "successful_detections": "calculated_during_calibration",
+    "image_size": "848x480"
+  }
+}

@@ -1,0 +1,25 @@
+# system_msgs/action/CubePick.action
+
+# Goal
+float32 cube_x                  # 큐브의 베이스 좌표계 x 좌표 (mm)
+float32 cube_y                  # 큐브의 베이스 좌표계 y 좌표 (mm)
+float32 cube_z                  # 큐브의 베이스 좌표계 z 좌표 (mm)
+float32 cube_roll               # 큐브의 roll 각도 (degrees)
+float32 cube_pitch              # 큐브의 pitch 각도 (degrees)
+float32 cube_yaw                # 큐브의 yaw 각도 (degrees)
+bool return_to_home           # 초기 자세로 복귀 여부
+bool enable_gripper           # 그리퍼 사용 여부 (미래 확장용)
+---
+# Result
+bool success
+string completion_status       # "completed", "failed_planning", "failed_execution", "cube_not_found"
+float32 execution_time        # 실행 시간 (초)
+string error_details
+uint32 error_code
+geometry_msgs/Pose final_pose  # 최종 도달한 포즈
+---
+# Feedback
+string current_phase          # "approaching", "reaching_cube", "picking", "returning"
+float32 progress             # 진행률 (0.0-1.0)
+geometry_msgs/Pose current_pose
+string status_message
