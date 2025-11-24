@@ -15,8 +15,8 @@ from utils.robot_action import pick_and_place
 PORT = "/dev/ttyACM2"
 BAUD = 115200
 GRIPPER_LENGTH_MM = 160
-model_path = "/home/ros/llm_robot/yolo/runs/pose/yolo11n_640_500ep/weights/best.pt"
-cam2base_path = "/home/ros/llm_robot/data/Calibration/Eye-to-Hand/cam2base_pgo2.json"
+model_path = "your file path/yolo/runs/pose/yolo11n_640_500ep/weights/best.pt"
+cam2base_path = "your file path/data/Calibration/Eye-to-Hand/cam2base_pgo2.json"
 
 def run():
     # 명령 입력 받기

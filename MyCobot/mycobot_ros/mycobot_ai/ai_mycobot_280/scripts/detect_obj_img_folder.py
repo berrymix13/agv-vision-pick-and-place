@@ -402,7 +402,7 @@ class Object_detect(Movement):
 # The path to save the image folder
 def parse_folder(folder):
     restore = []
-    path = '/home/ubuntu/catkin_ws/src/mycobot_ros/mycobot_ai/' + folder
+    path = 'your file path/catkin_ws/src/mycobot_ros/mycobot_ai/' + folder
     for i, j, k in os.walk(path):
         for l in k:
             restore.append(cv2.imread(folder + '/{}'.format(l)))

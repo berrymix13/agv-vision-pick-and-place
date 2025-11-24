@@ -50,7 +50,7 @@
   "distance_mm": 435.0429690198685,
   "quality_score": 1.0310026681707236,
   "detection_method": "charuco_corners",
-  "color_image_path": "/home/ros/llm_robot/data/Calibration/Eye-to-Hand2/color/02_2025-10-28_19-55-45.jpg",
-  "depth_image_path": "/home/ros/llm_robot/data/Calibration/Eye-to-Hand2/depth/02_2025-10-28_19-55-45.npy",
-  "intrinsics_path": "/home/ros/llm_robot/data/Calibration/Eye-to-Hand2/intrinsics/02_2025-10-28_19-55-45.json"
+  "color_image_path": "your file path/data/Calibration/Eye-to-Hand2/color/02_2025-10-28_19-55-45.jpg",
+  "depth_image_path": "your file path/data/Calibration/Eye-to-Hand2/depth/02_2025-10-28_19-55-45.npy",
+  "intrinsics_path": "your file path/data/Calibration/Eye-to-Hand2/intrinsics/02_2025-10-28_19-55-45.json"
 }

@@ -19,7 +19,7 @@ class CameraIntrinsicCalculator:
     카메라 내부 파라미터 계산 클래스
     """
     
-    def __init__(self, data_dir: str = "/home/ros/llm_robot/data/Calibration/Eye-to-Hand2"):
+    def __init__(self, data_dir: str = "your file path/data/Calibration/Eye-to-Hand2"):
         """
         계산기 초기화
         

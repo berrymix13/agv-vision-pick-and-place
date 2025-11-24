@@ -8,7 +8,7 @@ from scipy.spatial.transform import Rotation, Slerp
 from PGO import se3_from_Rt, se3_mul, se3_inv
 
 def main():
-    MAIN_PATH = "/home/ros/llm_robot/data/Calibration/Eye-to-Hand2"
+    MAIN_PATH = "your file path/data/Calibration/Eye-to-Hand2"
     
     # PGO 결과 로드
     with open(f"{MAIN_PATH}/cam2base_wall_normal_fix_pgo.json", 'r') as f:

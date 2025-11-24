@@ -82,9 +82,9 @@
         
         <!-- 카메라 매트릭스 파일 경로  -->
         <param name="camera_matrix_path"  
-               value="/home/cobot/camera_calibration/data/camera_intrinsics.json"/> <!-- camera_intrinsics -->
+               value="your file path/camera_calibration/data/camera_intrinsics.json"/> <!-- camera_intrinsics -->
         <param name="cam2base_path" 
-               value="/home/cobot/camera_calibration/data/cam2base.json"/> <!-- cam2base_pgo_wn -->
+               value="your file path/camera_calibration/data/cam2base.json"/> <!-- cam2base_pgo_wn -->
            
         <!-- 로그 레벨 설정 -->
         <param name="log_level" value="info"/>

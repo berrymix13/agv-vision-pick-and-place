@@ -272,7 +272,7 @@ def main():
     
     if len(sys.argv) < 2:
         print("Usage: python Tsai_Lenz.py <data_dir> [output_path]")
-        print("Example: python Tsai_Lenz.py /home/ros/llm_robot/data/Calibration/Eye-to-Hand2")
+        print("Example: python Tsai_Lenz.py your file path/data/Calibration/Eye-to-Hand2")
         sys.exit(1)
     
     data_dir = sys.argv[1]

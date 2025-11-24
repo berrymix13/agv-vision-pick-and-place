@@ -23,7 +23,7 @@ class PacketLossMonitor:
         # 측정 설정
         self.monitoring_duration = duration  # 기본 40초
         self.sequence_window = rospy.get_param('~sequence_window', 1000)
-        self.output_dir = output_dir or "/home/cobot/catkin_ws/src/system_coordinator/scripts/ros_records/Loss"
+        self.output_dir = output_dir or "your file path/system_coordinator/scripts/ros_records/Loss"
         
         # 모니터링할 토픽들
         self.monitored_topics = [
@@ -250,7 +250,7 @@ if __name__ == '__main__':
     parser.add_argument('--duration', type=float, default=40.0,
                        help='Monitoring duration in seconds (default: 40)')
     parser.add_argument('--output-dir', type=str,
-                       default='/home/cobot/catkin_ws/src/system_coordinator/scripts/ros_records/Loss',
+                       default='your file path/system_coordinator/scripts/ros_records/Loss',
                        help='Output directory for results')
     
     args = parser.parse_args()

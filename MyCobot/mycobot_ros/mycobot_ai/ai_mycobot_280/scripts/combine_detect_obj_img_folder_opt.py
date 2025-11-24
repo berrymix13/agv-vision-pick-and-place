@@ -439,8 +439,8 @@ class Object_detect(Movement):
 def parse_folder(folder):
     restore = []
     path = ''
-    path1 = '/home/ubuntu/catkin_ws/src/mycobot_ros/mycobot_ai/ai_mycobot_280/' + folder
-    path2 = '/home/h/catkin_ws/src/mycobot_ros/mycobot_ai/ai_mycobot_280/' + folder
+    path1 = 'your file path/mycobot_ros/mycobot_ai/ai_mycobot_280/' + folder
+    path2 = 'your file path/mycobot_ros/mycobot_ai/ai_mycobot_280/' + folder
     if os.path.exists(path1):
         path = path1
     elif os.path.exists(path2):

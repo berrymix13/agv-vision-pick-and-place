@@ -35,9 +35,9 @@ class CubeDetectionClient:
         # ROS 파라미터 읽기
         self.websocket_url = rospy.get_param('~websocket_url', 'ws://192.168.50.101:8001/ws')
         self.camera_matrix_path = rospy.get_param('~camera_matrix_path', 
-            '/home/cobot/camera_calibration/data/camera_intrinsics.json')
+            'your file path.json')
         self.cam2base_path = rospy.get_param('~cam2base_path', 
-            '/home/cobot/camera_calibration/data/cam2base.json')
+            'your file path.json')
         log_level = rospy.get_param('~log_level', 'info')
         
         # 로그 레벨 설정

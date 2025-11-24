@@ -179,7 +179,7 @@ def mad_filter(vals, k=3.5):
 def main():
     """메인 실행 함수"""
     # 경로 설정
-    MAIN_PATH = "/home/ros/llm_robot/data/Calibration/Eye-to-Hand2"
+    MAIN_PATH = "your file path/data/Calibration/Eye-to-Hand2"
     init_cam2base_path = f"{MAIN_PATH}/cam2base.json"
     
     # 초기 cam2base 변환행렬 로드

@@ -20,8 +20,8 @@ class CubePickClient:
         
         # 파일 저장 경로
         self.place_num = 3
-        self.save_file_path = f'/home/cobot/catkin_ws/src/system_coordinator/scripts/PnP/1028/place{self.place_num}.txt'
-        self.coords_file_path = f'/home/cobot/catkin_ws/src/system_coordinator/scripts/PnP/1028/place{self.place_num}_getcoords.txt'
+        self.save_file_path = f'your file path/place{self.place_num}.txt'
+        self.coords_file_path = f'your file path/place{self.place_num}_getcoords.txt'
         
         # 큐브 정보 저장 변수
         self.cube_data = None

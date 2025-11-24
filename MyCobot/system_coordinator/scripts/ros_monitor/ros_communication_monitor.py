@@ -26,7 +26,7 @@ class ROSCommunicationMonitor:
         # 측정 설정
         self.monitoring_duration = duration  # 기본 40초
         self.window_size = rospy.get_param('~window_size', 100)  # 이동평균 윈도우 크기
-        self.output_dir = output_dir or "/home/cobot/catkin_ws/src/system_coordinator/scripts/ros_records/Latency"
+        self.output_dir = output_dir or "your file path/system_coordinator/scripts/ros_records/Latency"
         
         # 측정 데이터 저장
         self.latency_data = defaultdict(list)  # 토픽별 지연 데이터
@@ -225,7 +225,7 @@ if __name__ == '__main__':
     parser.add_argument('--duration', type=float, default=40.0, 
                        help='Monitoring duration in seconds (default: 40)')
     parser.add_argument('--output-dir', type=str, 
-                       default='/home/cobot/catkin_ws/src/system_coordinator/scripts/ros_records/Latency',
+                       default='your file path/system_coordinator/scripts/ros_records/Latency',
                        help='Output directory for results')
     
     args = parser.parse_args()

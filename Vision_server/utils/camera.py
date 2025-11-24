@@ -16,7 +16,7 @@ def intr_to_dict(intr):
         "distortion_coeffs": [float(c) for c in intr.coeffs],
     }
     
-def capture_d455_images(save_dir: str = "/home/ros/llm_robot/data/captures",
+def capture_d455_images(save_dir: str = "your file path/data/captures",
                         rgb_size: Tuple[int, int] = (848, 480), 
                         depth_size: Tuple[int, int] = (848, 480),
                         warmup: int = 15) -> Tuple[str, str, str]:

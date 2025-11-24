@@ -49,8 +49,8 @@ def take_photo():
 
 def cut_photo():
     
-    path1 = '/home/ubuntu/catkin_ws/src/mycobot_ros/mycobot_ai/ai_mycobot_280/'     # pi
-    path2 = '/home/h/catkin_ws/src/mycobot_ros/mycobot_ai/ai_mycobot_280/'          # m5
+    path1 = 'your file path/mycobot_ros/mycobot_ai/ai_mycobot_280/'     # pi
+    path2 = 'your file path/mycobot_ros/mycobot_ai/ai_mycobot_280/'          # m5
 
     if os.path.exists(path1):
         path = path1

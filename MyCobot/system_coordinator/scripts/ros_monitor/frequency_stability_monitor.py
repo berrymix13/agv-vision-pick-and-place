@@ -28,7 +28,7 @@ class FrequencyStabilityMonitor:
             '/arm_work_status'
         ]
         self.duration = duration  # 기본 40초
-        self.output_dir = output_dir or "/home/cobot/catkin_ws/src/system_coordinator/scripts/ros_records/Frequency"
+        self.output_dir = output_dir or "your file path/system_coordinator/scripts/ros_records/Frequency"
         
         # 주기 데이터 저장
         self.frequency_data = defaultdict(list)
@@ -199,7 +199,7 @@ if __name__ == '__main__':
     parser.add_argument('--topics', type=str, 
                        help='Comma-separated list of topics to monitor')
     parser.add_argument('--output-dir', type=str,
-                       default='/home/cobot/catkin_ws/src/system_coordinator/scripts/ros_records/Frequency',
+                       default='your file path/system_coordinator/scripts/ros_records/Frequency',
                        help='Output directory for results')
     
     args = parser.parse_args()

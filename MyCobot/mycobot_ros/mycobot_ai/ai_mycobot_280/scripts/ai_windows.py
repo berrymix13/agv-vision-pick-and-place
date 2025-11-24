@@ -117,22 +117,22 @@ class Application(object):
 
     def open_py(self):
         os.system(
-            "cd /home/h/catkin_ws/src/mycobot_ros/mycobot_ai/ai_mycobot_280 && python scripts/combine_detect_obj_img_folder_opt.py"
+            "cd your file path/mycobot_ros/mycobot_ai/ai_mycobot_280 && python scripts/combine_detect_obj_img_folder_opt.py"
         )
 
     def open_py1(self):
         os.system(
-            "python ~/catkin_ws/src/mycobot_ros/mycobot_ai/ai_mycobot_280/scripts/combine_detect_obj_color.py"
+            "python your file path/mycobot_ros/mycobot_ai/ai_mycobot_280/scripts/combine_detect_obj_color.py"
         )
 
     def open_py2(self):
         os.system(
-            "python ~/catkin_ws/src/mycobot_ros/mycobot_ai/ai_mycobot_280/scripts/detect_encode.py"
+            "python your file path/mycobot_ros/mycobot_ai/ai_mycobot_280/scripts/detect_encode.py"
         )
 
     def add_img(self):
         os.system(
-            "python ~/catkin_ws/src/mycobot_ros/mycobot_ai/ai_mycobot_280/scripts/add_img.py"
+            "python your file path/mycobot_ros/mycobot_ai/ai_mycobot_280/scripts/add_img.py"
         )
 
     def open_ros(self):
@@ -149,7 +149,7 @@ class Application(object):
         # os.system(
         #     "roslaunch ~/catkin_ws/src/mycobot_ros/mycobot_ai/ai_mycobot_280/launch/vision_wio.launch"
         # )
-        p = subprocess.Popen(["roslaunch", "/home/h/catkin_ws/src/mycobot_ros/mycobot_ai/ai_mycobot_280/launch/vision_wio.launch"],shell=False, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        p = subprocess.Popen(["roslaunch", "your file path/mycobot_ros/mycobot_ai/ai_mycobot_280/launch/vision_wio.launch"],shell=False, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 
     def close_py(self):
         t1 = threading.Thread(target=self.close_p)

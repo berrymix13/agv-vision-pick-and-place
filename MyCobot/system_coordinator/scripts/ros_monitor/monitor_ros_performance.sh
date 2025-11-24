@@ -21,7 +21,7 @@ NC='\033[0m' # No Color
 
 # 설정
 MONITORING_DURATION=${1:-40}   # 기본 40초 - 빠른 모니터링
-OUTPUT_DIR="/home/cobot/catkin_ws/src/system_coordinator/scripts/ros_records/ros_performance_$(date +%Y%m%d_%H%M%S)"
+OUTPUT_DIR="your file path/system_coordinator/scripts/ros_records/ros_performance_$(date +%Y%m%d_%H%M%S)"
 LOG_FILE="$OUTPUT_DIR/monitoring.log"
 
 # 결과 분류 폴더들
@@ -163,19 +163,19 @@ log "Collecting ROS network information..."
 # 3. 통신 지연 측정
 log "Starting latency measurement..."
 echo -e "${YELLOW}📡 Measuring communication latency...${NC}"
-cd /home/cobot/catkin_ws && source devel/setup.bash && cd src/system_coordinator/scripts/ros_monitor && python3 ros_communication_monitor.py --duration $MONITORING_DURATION --output-dir "$LATENCY_DIR" &
+cd your file path/catkin_ws && source devel/setup.bash && cd src/system_coordinator/scripts/ros_monitor && python3 ros_communication_monitor.py --duration $MONITORING_DURATION --output-dir "$LATENCY_DIR" &
 LATENCY_PID=$!
 
 # 4. 주기 안정도 측정
 log "Starting frequency stability measurement..."
 echo -e "${YELLOW}📊 Measuring frequency stability...${NC}"
-cd /home/cobot/catkin_ws && source devel/setup.bash && cd src/system_coordinator/scripts/ros_monitor && python3 frequency_stability_monitor.py $MONITORING_DURATION --output-dir "$FREQUENCY_DIR" &
+cd your file path/catkin_ws && source devel/setup.bash && cd src/system_coordinator/scripts/ros_monitor && python3 frequency_stability_monitor.py $MONITORING_DURATION --output-dir "$FREQUENCY_DIR" &
 FREQUENCY_PID=$!
 
 # 5. 손실률 측정
 log "Starting packet loss measurement..."
 echo -e "${YELLOW}📈 Measuring packet loss...${NC}"
-cd /home/cobot/catkin_ws && source devel/setup.bash && cd src/system_coordinator/scripts/ros_monitor && python3 packet_loss_monitor.py --duration $MONITORING_DURATION --output-dir "$LOSS_DIR" &
+cd your file path/catkin_ws && source devel/setup.bash && cd src/system_coordinator/scripts/ros_monitor && python3 packet_loss_monitor.py --duration $MONITORING_DURATION --output-dir "$LOSS_DIR" &
 LOSS_PID=$!
 
 # 5-1. 키 입력 모니터 (완전히 다른 방식)

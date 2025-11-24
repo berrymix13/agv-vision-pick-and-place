@@ -142,7 +142,7 @@ def refine_cam2base_tilt(cam2base_path, depth_list, K,
 
 
 # 준비물
-MAIN_DIR = "/home/ros/llm_robot/data/Calibration/Eye-to-Hand"
+MAIN_DIR = "your file path/data/Calibration/Eye-to-Hand"
 
 cam2base_path  = f"{MAIN_DIR}/cam2base.json"
 depth_list = sorted(glob(f"{MAIN_DIR}/depth/*.npy"))

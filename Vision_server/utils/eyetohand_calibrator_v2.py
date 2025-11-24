@@ -24,7 +24,7 @@ class EyeToHandCalibrator:
     def __init__(self, 
                  robot_port: str = "/dev/ttyACM0",
                  robot_baud: int = 115200,
-                 save_dir: str = "/home/ros/llm_robot/data/Calibration/Eye-to-Hand2",
+                 save_dir: str = "your file path/data/Calibration/Eye-to-Hand2",
                  charuco_squares_x: int = 7,   # 가로 사각형 개수 (columns)
                  charuco_squares_y: int = 5,   # 세로 사각형 개수 (rows)
                  charuco_square_length: float = 28.0,  # mm
@@ -1269,7 +1269,7 @@ def main():
     calibrator = EyeToHandCalibrator(
         robot_port="/dev/ttyACM0",
         robot_baud=115200,
-        save_dir="/home/ros/llm_robot/data/Calibration/Eye-to-Hand2",
+        save_dir="your file path/data/Calibration/Eye-to-Hand2",
         charuco_squares_x=7, 
         charuco_squares_y=5,   
         charuco_square_length=28.0, # mm (실제 측정값)
